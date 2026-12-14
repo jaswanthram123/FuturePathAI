@@ -1,0 +1,1 @@
+Read PROJECT_PLAN.md and PROGRESS.md before work. Keep ₹0 spend, never enable billing or publish without visibility approval. Preserve private data, enforce ownership on the server, label assumptions and test numerical changes. Record verified evidence and outstanding tasks at each checkpoint.

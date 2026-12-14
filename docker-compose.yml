@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: futurepath
+      POSTGRES_USER: futurepath
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-compose-only-local}
+    volumes:
+      - pg:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL','pg_isready -U futurepath']
+      interval: 4s
+      retries: 20
+  backend:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/futurepath
+      DB_USER: futurepath
+      DB_PASSWORD: ${DB_PASSWORD:-compose-only-local}
+      ENGINE_KEY: ${ENGINE_KEY:-local-loopback-compose-test-only-key}
+      LOCAL_MODE: "true"
+      APP_ORIGIN: http://localhost:5173
+  web:
+    build: frontend
+    ports: ["127.0.0.1:5173:8080"]
+    depends_on: [backend]
+volumes:
+  pg: {}

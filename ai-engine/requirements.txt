@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+numpy
+scipy
+httpx
+pydantic>=2.10
+reportlab
+pytest

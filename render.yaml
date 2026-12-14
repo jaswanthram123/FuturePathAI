@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: futurepath-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    autoDeploy: false
+    envVars:
+      - key: LOCAL_MODE
+        value: "false"
+      - key: ENGINE_KEY
+        generateValue: true
+      - key: MAX_ITERATIONS
+        value: "5000"
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: APP_ORIGIN
+        sync: false
+  - type: web
+    name: futurepath-ui
+    runtime: static
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: frontend/dist
+    autoDeploy: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_KEY
+        sync: false
+      - key: VITE_API_URL
+        sync: false
