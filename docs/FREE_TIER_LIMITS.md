@@ -1,0 +1,7 @@
+# Free-service notes
+Official pages checked 14 December 2026. Recheck pricing, terms, account availability and caps immediately before provisioning.
+
+- [GitHub Free](https://docs.github.com/en/get-started/learning-about-github/githubs-plans) allows public repositories. [Standard hosted Actions runners](https://docs.github.com/en/billing/concepts/product-billing/github-actions) are free for public repositories. This project uses ubuntu-latest, bounded run time and no artifact uploads. [Terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).
+- [Supabase Free](https://supabase.com/pricing) lists 500 MB database capacity, 50,000 monthly active users and 5 GB egress. The free plan can pause inactive projects. No project is configured. [Terms](https://supabase.com/terms).
+- [Render Free](https://render.com/docs/free) lists 750 free instance-hours per workspace each calendar month shared across web services. Sleeping services can introduce startup delays. Files in the container are ephemeral. Check [pricing](https://render.com/pricing) for build and bandwidth allowances and [terms](https://render.com/terms). No workspace or site is configured.
+- The app does not call Gemini, Groq or any billable AI endpoint. Local Ollama is optional. There is no paid fallback. Server defaults are 40 language calls and 60 computations daily per profile. Public examples share 300 requests daily. The limits do not guarantee that hosting quotas cannot be exhausted.

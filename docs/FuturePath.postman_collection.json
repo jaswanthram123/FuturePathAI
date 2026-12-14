@@ -1,0 +1,155 @@
+{
+  "info": {
+    "name": "FuturePath AI local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8080/api/v1"
+    }
+  ],
+  "item": [
+    {
+      "name": "profile",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/profile",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/demo",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Hyderabad vs Bangalore\",\"options\":[{\"name\":\"Hyderabad\",\"income\":30000,\"rent\":7000,\"food\":5000,\"transport\":2000,\"other\":4000,\"growth\":8,\"inflation\":5},{\"name\":\"Bangalore\",\"income\":43000,\"rent\":13000,\"food\":6000,\"transport\":3000,\"other\":5000,\"growth\":8,\"inflation\":5}]}"
+        }
+      }
+    },
+    {
+      "name": "simulate",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/simulate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Hyderabad vs Bangalore\",\"options\":[{\"name\":\"Hyderabad\",\"income\":30000,\"rent\":7000,\"food\":5000,\"transport\":2000,\"other\":4000,\"growth\":8,\"inflation\":5},{\"name\":\"Bangalore\",\"income\":43000,\"rent\":13000,\"food\":6000,\"transport\":3000,\"other\":5000,\"growth\":8,\"inflation\":5}]}"
+        }
+      }
+    },
+    {
+      "name": "simulations",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/simulations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Hyderabad vs Bangalore\",\"options\":[{\"name\":\"Hyderabad\",\"income\":30000,\"rent\":7000,\"food\":5000,\"transport\":2000,\"other\":4000,\"growth\":8,\"inflation\":5},{\"name\":\"Bangalore\",\"income\":43000,\"rent\":13000,\"food\":6000,\"transport\":3000,\"other\":5000,\"growth\":8,\"inflation\":5}]}"
+        }
+      }
+    },
+    {
+      "name": "pdf",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/pdf",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Hyderabad vs Bangalore\",\"options\":[{\"name\":\"Hyderabad\",\"income\":30000,\"rent\":7000,\"food\":5000,\"transport\":2000,\"other\":4000,\"growth\":8,\"inflation\":5},{\"name\":\"Bangalore\",\"income\":43000,\"rent\":13000,\"food\":6000,\"transport\":3000,\"other\":5000,\"growth\":8,\"inflation\":5}]}"
+        }
+      }
+    },
+    {
+      "name": "finance",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/finance",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"principal\":100000,\"months\":12,\"rate\":12}"
+        }
+      }
+    },
+    {
+      "name": "ai/parse-decision",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/ai/parse-decision",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\":\"4 LPA in Hyderabad vs 6 LPA in Bangalore\"}"
+        }
+      }
+    },
+    {
+      "name": "decisions",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/decisions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "goals",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/goals",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    }
+  ]
+}

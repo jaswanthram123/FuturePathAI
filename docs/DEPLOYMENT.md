@@ -1,0 +1,17 @@
+# Deployment runbook
+Delivery is scoped to local and GitHub. These are future configuration steps. No cloud resources or payment details are needed to run locally.
+
+## Native settings
+The PowerShell scripts read unquoted KEY=value lines from root .env. Local mode uses DB_URL (JDBC), DB_USER, DB_PASSWORD, ENGINE_KEY (32+ random characters), LOCAL_MODE=true and DOCS=true. Leave ENGINE_URL at http://127.0.0.1:8000. Use separate frontend/.env.local for public Vite build values. Start with .env.example for field names. The optional DAILY_AI and DAILY_SIM default to 40 and 60. MAX_ITERATIONS defaults to 10000. OLLAMA_MODEL is empty by default. The native script uses ports 5173, 8080, 8000 and 55432.
+
+## Hosted identity
+1. Confirm Supabase Free capacity and no chargeable resources. Create a dedicated project, use its [database connection](https://supabase.com/docs/guides/database/connecting-to-postgres) panel and obtain a TLS JDBC connection and dedicated role. Grant schema creation for Flyway or precreate fp. Keep fp private. See DATABASE.md before any public release.
+2. In Auth enable email with verification, configure an asymmetric ES256 signing key and confirm audience authenticated. Set the deployment origin as the site URL. Add exact /app and /reset URLs for the deployment, http://localhost:5173 and http://127.0.0.1:5173. See [Supabase redirects](https://supabase.com/docs/guides/auth/redirect-urls).
+3. Follow the [Supabase Google provider guide](https://supabase.com/docs/guides/auth/social-login/auth-google) and [Google web OAuth flow](https://developers.google.com/identity/protocols/oauth2/web-server). Configure consent, audience and test users in Google Auth Platform. Create a Web application client. Use the site origins as authorized JavaScript origins and the exact callback shown in Supabase, typically https://PROJECT.supabase.co/auth/v1/callback, as the redirect URI. Put the client ID and secret in Supabase's Google provider panel only. Enable the provider. Verify the PKCE return in the same browser. Never commit credentials.
+4. Configure SUPABASE_URL as the origin without a trailing slash. For admin deletion only, set the server-only SUPABASE_SERVICE_KEY. The frontend receives VITE_SUPABASE_URL, VITE_SUPABASE_KEY (publishable), and VITE_API_URL (backend origin). The frontend expects both Supabase values for authentication.
+
+## Render blueprint
+Check FREE_TIER_LIMITS.md first. Use only the free web service and static site in render.yaml. Decline any paid selection or card requirement. The root Dockerfile builds a non-root two-process service. Set APP_ORIGIN to the exact frontend origin, LOCAL_MODE=false and DOCS=false. Do not expose port 8000. The frontend needs a rebuild if VITE values change. The capped cloud example permits 5,000 paths. Selecting 10,000 will be rejected. Only deploy after verifying conditional CORS, JWKS and the complete login lifecycle. Verify memory and shutdown recovery with the actual host. If resources are insufficient, keep local execution. Do not enable scaling or paid instances.
+
+## Release verification
+Check /actuator/health over HTTPS. Verify public demo, two real test accounts, Google callback, expired tokens, isolation, admin denial, save and reopen, report downloads, revocation and logout. Delete test profiles and inspect retained records. Validate mobile browser rendering, production headers, backup policy, dependency audit, memory under concurrent requests and cloud quotas. Do not create artificial keepalive traffic.

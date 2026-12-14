@@ -11,10 +11,12 @@ function Start-ProjectProcess($name,$exe,$arguments,$dir){
  "$($p.Id),$($p.StartTime.Ticks)" | Set-Content ".local/$name.pid"
 }
 Start-ProjectProcess 'engine' "$PWD\.venv\Scripts\python.exe" '-m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log' "$PWD\ai-engine"
-Start-ProjectProcess 'api' 'java.exe' '-Xmx256m -jar target/futurepath-1.0.0.jar' "$PWD\backend-java"
+$java=if($env:JAVA_HOME -and (Test-Path "$env:JAVA_HOME\bin\java.exe")){"$env:JAVA_HOME\bin\java.exe"}else{(Get-Command java.exe).Source}
+Start-ProjectProcess 'api' $java '-Xmx256m -jar target/futurepath-1.0.0.jar' "$PWD\backend-java"
 Start-ProjectProcess 'web' 'node.exe' 'node_modules/vite/bin/vite.js --host 127.0.0.1 --strictPort' "$PWD\frontend"
 foreach($i in 1..90){
  if((Test-LocalPort 5173) -and (Test-LocalPort 8080) -and (Test-LocalPort 8000)){Write-Output 'http://127.0.0.1:5173';return}
  Start-Sleep -Seconds 1
 }
 throw 'Check logs under .local'
+

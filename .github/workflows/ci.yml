@@ -9,6 +9,20 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_PASSWORD: ${{ github.run_id }}
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DB_URL: jdbc:postgresql://127.0.0.1:5432/postgres
+      DB_USER: postgres
+      DB_PASSWORD: ${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,7 +36,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: cd frontend && npm ci && npm run lint && npm test && npm run build && npm audit --audit-level=high
-      - run: mvn -B -ntp -f backend-java/pom.xml test
       - run: cd ai-engine && pip install -r requirements.lock && python -m pytest
       - run: pip install pip-audit && pip-audit -r ai-engine/requirements.lock --no-deps --disable-pip
       - run: python scripts/scan.py
+      - run: bash scripts/ci-stack.sh
+

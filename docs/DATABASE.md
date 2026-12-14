@@ -1,0 +1,6 @@
+# Storage
+Flyway creates fp in the configured Postgres database. profiles.owner is the auth subject. items uses a kind discriminator for versioned JSON snapshots of decisions, runs, goals, trees, notifications and conversations. jobs stores bounded-worker requests and results. usage tracks UTC or server-date buckets depending on database timezone. admins is a server-managed allowlist. shares stores the SHA-256 digest of a 256-bit random token, an expiry and a snapshot of numeric scores only.
+
+The application uses UUID ownership parameters independently of RLS. Never add fp to the Supabase exposed schemas. All tables have owner policies and no public schema grants. The current setup assumes a dedicated schema owner connection bypassing RLS on its own tables. Production hardening needs a separate migration role and a transaction-scoped owner context for non-owner access. No passwords for end users are stored. The identity is linked by subject, with no auth.users foreign key on local PostgreSQL.
+
+This release uses JSONB aggregates. Fully normalized alternatives, individual goal events, separate decimal money columns and audit tables are outstanding. No automatic cleanup of historical jobs. Deleting a saved decision leaves independent saved runs until they are deleted. Account deletion cascades through profile-owned items, jobs, shares and admin membership.

@@ -23,7 +23,7 @@ import tools.jackson.databind.*;
 public class Workspace {
  final JdbcTemplate db;
  final ObjectMapper mapper;
- final HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(4)).build();
+ final HttpClient client=HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(4)).build();
  final ThreadPoolExecutor queue=new ThreadPoolExecutor(1,1,0,TimeUnit.SECONDS,new ArrayBlockingQueue<>(12));
  @Value("${ENGINE_KEY}") String key;
  @Value("${ENGINE_URL:http://127.0.0.1:8000}") String engine;
@@ -137,4 +137,5 @@ public class Workspace {
    int s=e.getStatusCode().value();return ResponseEntity.status(s).body(Map.of("error",switch(s){case 429->"Daily limit reached or queue busy.";case 422->"Review names, ranges and weights. At least one priority must be positive.";case 503->"Service unavailable. Check configuration.";default->"Request rejected ("+s+").";}));
  }
 }
+
 

@@ -1,6 +1,6 @@
 . "$PSScriptRoot\scripts\common.ps1"
 $m=Find-MavenBinary
-if([int](node -p 'process.versions.node.split(".")[0]') -lt 22){throw 'Use Node 24'}
+if([int](node -p 'parseInt(process.versions.node)') -lt 22){throw 'Use Node 24'}
 if((javac -version) -notmatch 'javac 21'){throw 'Use JDK 21'}
 python -c "import sys; assert sys.version_info >= (3,12)"
 if($LASTEXITCODE){throw 'Use Python 3.12+'}
@@ -32,3 +32,4 @@ try{
 }finally{Pop-Location}
 & $m -ntp -f backend-java/pom.xml package
 if($LASTEXITCODE){throw 'Maven build failed'}
+
