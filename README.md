@@ -8,7 +8,7 @@ Compare two to five alternatives using monthly cash flow, seeded simulations and
 
 ## Try it
 
-On Windows x64 with JDK 21, Maven 3.9, Python 3.12 and Node 24, run from the project root in PowerShell.
+On Windows x64 with JAVA_HOME pointing to JDK 21, Maven 3.9, Python 3.12 and Node 24, run from the project root in PowerShell.
 
 ```powershell
 .\setup.ps1
@@ -69,8 +69,9 @@ Pop-Location
 python scripts/scan.py
 ```
 
-Smoke and browser tests require running local services. Browser tests need Chrome and write example records, a demo name and screenshots. Use a disposable workspace. CI runs unit tests, build, type checks, npm and Python audits and a tracked credential-pattern scan. The scan covers selected patterns only.
+Smoke and browser tests require running local services. Browser tests need Chrome and write example records, a demo name and screenshots. Use a disposable workspace. CI runs the build, type checks, npm and Python audits, a tracked credential-pattern scan, PostgreSQL 18 integration tests, API smoke tests and the Chrome workflow. The scan covers selected patterns only.
 
 ## Operations
 
 See [API and Postman](docs/API.md), [configuration and deployment](docs/DEPLOYMENT.md), [free plans](docs/FREE_TIER_LIMITS.md), [privacy](docs/PRIVACY.md), [security](SECURITY.md), [troubleshooting](docs/TROUBLESHOOTING.md), [release status](PROGRESS.md) and [license](LICENSE). No public service has been provisioned. The complete original brief is retained only in the local workspace.
+

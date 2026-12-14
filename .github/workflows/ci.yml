@@ -24,15 +24,15 @@ jobs:
       DB_USER: postgres
       DB_PASSWORD: ${{ github.run_id }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: 21
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
       - run: cd frontend && npm ci && npm run lint && npm test && npm run build && npm audit --audit-level=high
@@ -40,4 +40,5 @@ jobs:
       - run: pip install pip-audit && pip-audit -r ai-engine/requirements.lock --no-deps --disable-pip
       - run: python scripts/scan.py
       - run: bash scripts/ci-stack.sh
+
 
